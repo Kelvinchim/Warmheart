@@ -19,40 +19,26 @@ const currency = (v) => `MWK ${Number(v || 0).toLocaleString()}`;
 
 const PRODUCTS = [
   {
-    id: 1, name: "Core Tee — Rich Brown", price: 40000, category: "T-Shirts",
-    color: "Rich Brown", fit: "Oversized", material: "260gsm heavyweight cotton",
-    stock: "Drop live", image: PHOTO_HERO_FRONT, altImage: PHOTO_FLOCK_DETAIL,
+    id: 1, name: "Core Tee — Chocolate Brown", price: 40000, category: "T-Shirts",
+    color: "Chocolate Brown", fit: "Oversized", material: "260gsm heavyweight cotton",
+    image: PHOTO_HERO_FRONT, altImage: PHOTO_FLOCK_DETAIL,
     gallery: [PHOTO_HERO_FRONT, PHOTO_FLOCK_DETAIL, PHOTO_GROUP],
     description: "A premium oversized staple built for clean styling, daily wear, and a stronger silhouette.",
     story: "The Core Tee is the foundation of the Warm Heart uniform. Minimal, heavyweight, and built around elevated flock print texture.",
-    sizes: ["S","M","L","XL","XXL"], sku: "WH-CT-BRN",
+    sizes: ["S","M","L","XL","2XL"],
+    stock: { S: 5, M: 10, L: 15, XL: 12, "2XL": 8 },
+    sku: "WH-CT-BRN",
   },
   {
-    id: 2, name: "Core Tee — Ivory", price: 40000, category: "T-Shirts",
-    color: "Ivory", fit: "Oversized", material: "260gsm heavyweight cotton",
-    stock: "Limited pieces", image: PHOTO_FEMALE_WALK, altImage: PHOTO_GROUP,
-    gallery: [PHOTO_FEMALE_WALK, PHOTO_GROUP, PHOTO_FLOCK_DETAIL],
-    description: "A cleaner lighter-toned option with the same oversized shape and premium brand feel.",
-    story: "The Ivory Tee keeps the Warm Heart identity sharp and minimal with an editorial silhouette suited to any wearer.",
-    sizes: ["S","M","L","XL"], sku: "WH-CT-IVY",
-  },
-  {
-    id: 3, name: "Core Tee — Black", price: 40000, category: "T-Shirts",
-    color: "Black", fit: "Oversized", material: "260gsm heavyweight cotton",
-    stock: "Available now", image: PHOTO_HANGER, altImage: PHOTO_BACK_NECK,
+    id: 3, name: "Core Tee — Washed Black", price: 40000, category: "T-Shirts",
+    color: "Washed Black", fit: "Oversized", material: "260gsm heavyweight cotton",
+    image: PHOTO_HANGER, altImage: PHOTO_BACK_NECK,
     gallery: [PHOTO_HANGER, PHOTO_BACK_NECK, PHOTO_FLOCK_DETAIL],
     description: "A sharp black essential with a clean chest logo and premium back-neck statement print.",
     story: "The black version delivers the most stripped-back expression of the brand: versatile, premium, and easy to wear every day.",
-    sizes: ["S","M","L","XL","XXL"], sku: "WH-CT-BLK",
-  },
-  {
-    id: 4, name: "Core Tee — Mocha", price: 40000, category: "T-Shirts",
-    color: "Mocha", fit: "Oversized", material: "260gsm heavyweight cotton",
-    stock: "5 left", image: PHOTO_GROUP, altImage: PHOTO_HERO_FRONT,
-    gallery: [PHOTO_GROUP, PHOTO_HERO_FRONT, PHOTO_FLOCK_DETAIL],
-    description: "The trio campaign colourway. Earthy, grounded, and built to be worn together or alone.",
-    story: "Shot in the campaign, the mocha colourway is the most wearable expression of the collection — quiet luxury, African warmth.",
-    sizes: ["S","M","L","XL"], sku: "WH-CT-MCH",
+    sizes: ["S","M","L","XL","2XL"],
+    stock: { S: 5, M: 10, L: 15, XL: 12, "2XL": 8 },
+    sku: "WH-CT-BLK",
   },
 ];
 
@@ -203,16 +189,31 @@ function ProductDetail({ product, onAdd, onBuy }) {
             <button className="flex items-center gap-1.5 text-[12px] text-zinc-500 hover:text-zinc-900 transition"><Ruler size={13}/> Size guide</button>
           </div>
           <div className="flex flex-wrap gap-2.5">
-            {product.sizes.map(s=>(
-              <button key={s} onClick={()=>setSize(s)} className={`px-4 py-2.5 rounded-2xl text-[13px] font-semibold border transition ${size===s?"bg-zinc-950 text-white border-zinc-950":"bg-white text-zinc-900 border-zinc-200 hover:border-zinc-500"}`}>{s}</button>
-            ))}
+            {product.sizes.map(s=>{
+              const qty = product.stock?.[s] ?? 999;
+              const soldOut = qty === 0;
+              const low = qty > 0 && qty <= 5;
+              return (
+                <button key={s} onClick={()=>!soldOut&&setSize(s)} disabled={soldOut}
+                  className={`relative flex flex-col items-center px-4 py-2 rounded-2xl text-[13px] font-semibold border transition
+                    ${soldOut?"opacity-40 cursor-not-allowed bg-zinc-100 text-zinc-400 border-zinc-200 line-through"
+                      :size===s?"bg-zinc-950 text-white border-zinc-950"
+                      :"bg-white text-zinc-900 border-zinc-200 hover:border-zinc-500"}`}>
+                  <span>{s}</span>
+                  {!soldOut&&<span className={`text-[9px] font-normal leading-none mt-0.5 ${size===s?"text-zinc-300":low?"text-amber-500":"text-zinc-400"}`}>
+                    {low?`${qty} left`:"in stock"}
+                  </span>}
+                  {soldOut&&<span className="text-[9px] font-normal leading-none mt-0.5 text-zinc-400">sold out</span>}
+                </button>
+              );
+            })}
           </div>
         </div>
         <div className="flex items-center gap-4">
           <div className="flex items-center border border-zinc-200 rounded-full p-1">
             <button onClick={()=>setQty(q=>Math.max(1,q-1))} className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-zinc-100 transition"><Minus size={14}/></button>
             <span className="w-9 text-center text-[14px] font-semibold">{qty}</span>
-            <button onClick={()=>setQty(q=>q+1)} className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-zinc-100 transition"><Plus size={14}/></button>
+            <button onClick={()=>setQty(q=>Math.min(product.stock?.[size]??99,q+1))} className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-zinc-100 transition"><Plus size={14}/></button>
           </div>
           <button onClick={()=>onAdd(product,qty,size)} className="flex-1 py-4 rounded-full bg-zinc-950 text-white text-[12px] font-bold uppercase tracking-[0.18em] hover:bg-zinc-800 transition">Add to Cart</button>
           <button onClick={()=>onBuy(product,qty,size)} className="py-4 px-6 rounded-full border border-zinc-300 text-[12px] font-bold uppercase tracking-[0.18em] hover:border-zinc-900 transition">Buy Now</button>
