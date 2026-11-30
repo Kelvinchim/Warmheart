@@ -128,7 +128,7 @@ function ProductCard({ product, onOpen, onAdd }) {
       className="group bg-white rounded-3xl overflow-hidden border border-zinc-100 hover:border-zinc-200 transition-all hover:-translate-y-1 duration-300 cursor-pointer">
       <div className="relative aspect-[4/5] overflow-hidden bg-zinc-100" onClick={()=>onOpen(product)}>
         <Img src={hov?product.altImage:product.image} alt={product.name} className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"/>
-        <Badge2 className="absolute top-3 left-3 bg-white/90 text-zinc-900 shadow-sm">{product.stock}</Badge2>
+        <Badge2 className="absolute top-3 left-3 bg-white/90 text-zinc-900 shadow-sm">{Object.values(product.stock||{}).reduce((s,n)=>s+n,0)} left</Badge2>
         <button onClick={e=>{e.stopPropagation();}} className="absolute top-3 right-3 bg-white/90 rounded-full p-2 hover:scale-110 transition"><Heart size={14}/></button>
         <div className="absolute bottom-0 inset-x-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-zinc-950 text-white text-[10px] font-bold tracking-[0.2em] uppercase text-center py-3.5"
           onClick={e=>{e.stopPropagation();onAdd(product);}}>Quick Add</div>
