@@ -201,7 +201,7 @@ function ProductDetail({ product, onAdd, onBuy }) {
                       :"bg-white text-zinc-900 border-zinc-200 hover:border-zinc-500"}`}>
                   <span>{s}</span>
                   {!soldOut&&<span className={`text-[9px] font-normal leading-none mt-0.5 ${size===s?"text-zinc-300":low?"text-amber-500":"text-zinc-400"}`}>
-                    {low?`${qty} left`:"in stock"}
+                    {qty} left
                   </span>}
                   {soldOut&&<span className="text-[9px] font-normal leading-none mt-0.5 text-zinc-400">sold out</span>}
                 </button>
