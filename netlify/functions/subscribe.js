@@ -1,7 +1,8 @@
 // Netlify Function — Mailchimp Subscribe
+import { Buffer } from "node:buffer";
 // POST /api/subscribe  { email: "..." }
 
-exports.handler = async (event) => {
+export const handler = async (event) => {
   const headers = {
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Headers": "Content-Type",

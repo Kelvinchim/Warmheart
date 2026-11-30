@@ -3,7 +3,7 @@
 // Test mode uses PAYCHANGU_TEST_SECRET_KEY
 // Live mode uses PAYCHANGU_SECRET_KEY
 
-exports.handler = async (event) => {
+export const handler = async (event) => {
   const headers = {
     "Access-Control-Allow-Origin":  "*",
     "Access-Control-Allow-Headers": "Content-Type",
