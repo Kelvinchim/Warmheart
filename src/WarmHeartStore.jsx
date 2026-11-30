@@ -456,7 +456,7 @@ export default function WarmHeartStore() {
           </div>
           <div className="flex flex-col md:flex-row md:items-center gap-4 mb-8">
             <div className="flex gap-2 flex-wrap">
-              {["All","T-Shirts","Accessories"].map(t=>(
+              {["All","T-Shirts"].map(t=>(
                 <button key={t} onClick={()=>setTag(t)} className={`px-5 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.15em] transition ${tag===t?"bg-zinc-950 text-white":"bg-white text-zinc-600 hover:bg-zinc-100 border border-zinc-200"}`}>{t}</button>
               ))}
             </div>
@@ -732,7 +732,7 @@ export default function WarmHeartStore() {
           </div>
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] mb-4">Shop</p>
-            <div className="space-y-2.5">{["New Drop","T-Shirts","Accessories"].map(l=><p key={l} onClick={()=>goTo("Shop")} className="text-[13px] text-zinc-500 hover:text-zinc-950 cursor-pointer transition">{l}</p>)}</div>
+            <div className="space-y-2.5">{["New Drop","T-Shirts"].map(l=><p key={l} onClick={()=>goTo("Shop")} className="text-[13px] text-zinc-500 hover:text-zinc-950 cursor-pointer transition">{l}</p>)}</div>
           </div>
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] mb-4">Info</p>
