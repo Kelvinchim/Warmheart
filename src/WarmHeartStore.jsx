@@ -173,7 +173,7 @@ function ProductDetail({ product, onAdd, onBuy }) {
       </div>
       <div className="space-y-7">
         <div>
-          <Badge2 className="bg-zinc-100 text-zinc-700 mb-3">{product.stock}</Badge2>
+          <Badge2 className="bg-zinc-100 text-zinc-700 mb-3">{Object.values(product.stock||{}).reduce((s,n)=>s+n,0)} in stock</Badge2>
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-zinc-950 mb-2">{product.name}</h1>
           <p className="text-2xl font-bold text-zinc-950 mb-3">{currency(product.price)}</p>
           <p className="text-[14px] leading-relaxed text-zinc-600">{product.story}</p>
