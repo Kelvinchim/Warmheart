@@ -93,6 +93,10 @@ exports.handler = async (event) => {
         const meta = data.data?.meta || {};
         const cust = data.data?.customer || {};
         const items = typeof meta.items === "string" ? meta.items : JSON.stringify(meta.items || []);
+        const email = cust.email || "";
+        const fullName = ((cust.first_name || "") + " " + (cust.last_name || "")).trim();
+        const nameParts = fullName.split(" ");
+
         fetch(
           "https://script.google.com/macros/s/AKfycbzfh8rxtHRc60Sn9BNyl8dcT_ZG7YJ6qJDGAfniMByzAav4PNPUu7QY9FKPG-mtocB6BA/exec",
           {
@@ -100,9 +104,9 @@ exports.handler = async (event) => {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               tx_ref:   data.data?.tx_ref || tx_ref,
-              name:     (cust.first_name || "") + " " + (cust.last_name || ""),
+              name:     fullName,
               phone:    meta.phone    || "",
-              email:    cust.email    || "",
+              email,
               location: meta.location || "",
               items,
               amount:   data.data?.amount || "",
@@ -111,10 +115,34 @@ exports.handler = async (event) => {
             }),
           }
         ).catch(e => console.error("Sheet log error:", e));
+
+        // Subscribe buyer to Mailchimp audience
+        const MC_KEY = process.env.MAILCHIMP_API_KEY;
+        const MC_AUD = process.env.MAILCHIMP_AUDIENCE_ID;
+        if (MC_KEY && MC_AUD && email && !email.endsWith("@warmheart.studio")) {
+          const server = MC_KEY.split("-").pop();
+          fetch(`https://${server}.api.mailchimp.com/3.0/lists/${MC_AUD}/members`, {
+            method: "POST",
+            headers: {
+              Authorization: "Basic " + Buffer.from("anystring:" + MC_KEY).toString("base64"),
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              email_address: email,
+              status: "subscribed",
+              merge_fields: {
+                FNAME: nameParts[0] || "",
+                LNAME: nameParts.slice(1).join(" ") || "",
+                PHONE: meta.phone || "",
+              },
+              tags: ["customer", "drop-01"],
+            }),
+          }).catch(e => console.error("Mailchimp error:", e));
+        }
       }
 
       if (paid && isTest) {
-        console.log("TEST payment verified successfully — skipping Google Sheets log");
+        console.log("TEST payment verified successfully — skipping Google Sheets + Mailchimp");
       }
 
       return { statusCode: 200, headers, body: JSON.stringify({ success: true, paid, mode: MODE }) };
