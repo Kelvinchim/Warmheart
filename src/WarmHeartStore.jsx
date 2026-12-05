@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ShoppingBag, Search, Heart, Menu, X, ArrowRight, Star, ShieldCheck, Truck, Ruler, Minus, Plus, Mail, MapPin, Instagram } from "lucide-react";
 
 
-import { PHOTO_HERO_FRONT, PHOTO_FLOCK_DETAIL, PHOTO_FEMALE_WALK, PHOTO_BACK_NECK, PHOTO_GROUP, PHOTO_HANGER, IMAGE_VARIANTS,
+import { IMAGE_VARIANTS,
   PHOTO_BROWN_FLAT_FRONT, PHOTO_BLACK_FLAT_FRONT, PHOTO_BLACK_MODEL_FRONT, PHOTO_BLACK_FLAT_BACK, PHOTO_BLACK_MODEL_BACK } from "./campaign-images";
 
 const BRAND = {
@@ -22,8 +22,8 @@ const PRODUCTS = [
   {
     id: 1, name: "Core Tee — Chocolate Brown", price: 40000, category: "T-Shirts",
     color: "Chocolate Brown", fit: "Oversized", material: "260gsm heavyweight cotton",
-    image: PHOTO_BROWN_FLAT_FRONT, altImage: PHOTO_HERO_FRONT,
-    gallery: [PHOTO_BROWN_FLAT_FRONT, PHOTO_HERO_FRONT, PHOTO_FLOCK_DETAIL],
+    image: PHOTO_BROWN_FLAT_FRONT, altImage: PHOTO_BLACK_MODEL_FRONT,
+    gallery: [PHOTO_BROWN_FLAT_FRONT, PHOTO_BLACK_MODEL_FRONT, PHOTO_BLACK_FLAT_BACK],
     description: "A premium oversized staple built for clean styling, daily wear, and a stronger silhouette.",
     story: "The Core Tee is the foundation of the Warm Heart uniform. Minimal, heavyweight, and built around elevated flock print texture.",
     sizes: ["S","M","L","XL","2XL"],
@@ -43,15 +43,14 @@ const PRODUCTS = [
   },
 ];
 
-const LOOKBOOK = [PHOTO_GROUP, PHOTO_FEMALE_WALK, PHOTO_HERO_FRONT, PHOTO_BACK_NECK, PHOTO_HANGER, PHOTO_FLOCK_DETAIL];
+const LOOKBOOK = [PHOTO_BLACK_MODEL_FRONT, PHOTO_BROWN_FLAT_FRONT, PHOTO_BLACK_FLAT_FRONT, PHOTO_BLACK_FLAT_BACK, PHOTO_BLACK_MODEL_BACK];
 
 const LOOKBOOK_META = [
-  { tag: "Campaign", title: "The Full Collection" },
-  { tag: "Editorial", title: "The Ivory Walk" },
-  { tag: "Front", title: "Heritage Brown" },
-  { tag: "Detail", title: "Back Neck Print" },
+  { tag: "Editorial", title: "Washed Black" },
+  { tag: "Colour", title: "Chocolate Brown" },
   { tag: "Product", title: "The Black Tee" },
-  { tag: "Craft", title: "Flock Texture" },
+  { tag: "Detail", title: "Back Print" },
+  { tag: "Editorial", title: "The Back View" },
 ];
 
 const FAQ_ITEMS = [
@@ -251,7 +250,7 @@ export default function WarmHeartStore() {
   },[]);
 
   useEffect(()=>{
-    const t = setInterval(()=>setHeroImg(h=>(h+1)%[PHOTO_GROUP,PHOTO_FEMALE_WALK,PHOTO_HERO_FRONT].length),5000);
+    const t = setInterval(()=>setHeroImg(h=>(h+1)%[PHOTO_BLACK_MODEL_FRONT,PHOTO_BROWN_FLAT_FRONT,PHOTO_BLACK_FLAT_FRONT].length),5000);
     return ()=>clearInterval(t);
   },[]);
 
@@ -322,7 +321,7 @@ export default function WarmHeartStore() {
     window.open(`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(msg)}`,"_blank","noopener,noreferrer");
   };
 
-  const heroImgs = [PHOTO_GROUP, PHOTO_FEMALE_WALK, PHOTO_HERO_FRONT];
+  const heroImgs = [PHOTO_BLACK_MODEL_FRONT, PHOTO_BROWN_FLAT_FRONT, PHOTO_BLACK_FLAT_FRONT];
 
   return (
     <div className="min-h-screen bg-[#f7f5f1] text-zinc-950 font-sans">
@@ -355,7 +354,7 @@ export default function WarmHeartStore() {
                 </div>
               </div>
               <div className="rounded-[2rem] overflow-hidden bg-zinc-100 min-h-[300px] lg:min-h-[auto]">
-                <Img src={PHOTO_FEMALE_WALK} priority sizes="(min-width: 1024px) 40vw, 100vw" alt="Ivory campaign" className="w-full h-full object-cover object-center"/>
+                <Img src={PHOTO_BLACK_MODEL_FRONT} priority sizes="(min-width: 1024px) 40vw, 100vw" alt="Campaign" className="w-full h-full object-cover object-center"/>
               </div>
             </div>
           </section>
@@ -391,7 +390,7 @@ export default function WarmHeartStore() {
           <section className="mx-auto max-w-7xl px-5 py-6 md:px-8">
             <div className="grid lg:grid-cols-2 gap-4">
               <div className="relative overflow-hidden rounded-[2rem] min-h-[400px]">
-                <Img src={PHOTO_GROUP} alt="Group campaign" className="w-full h-full object-cover absolute inset-0"/>
+                <Img src={PHOTO_BROWN_FLAT_FRONT} alt="Chocolate Brown" className="w-full h-full object-cover absolute inset-0"/>
                 <div className="absolute inset-0 bg-gradient-to-r from-zinc-950/80 to-zinc-950/20"/>
                 <div className="relative z-10 p-8 md:p-12 h-full flex flex-col justify-end">
                   <blockquote className="text-xl md:text-2xl font-light text-white leading-relaxed italic" style={{fontFamily:"Georgia,serif"}}>
@@ -401,7 +400,7 @@ export default function WarmHeartStore() {
                 </div>
               </div>
               <div className="relative overflow-hidden rounded-[2rem] min-h-[400px] group">
-                <Img src={PHOTO_FLOCK_DETAIL} alt="Flock print detail" className="w-full h-full object-cover absolute inset-0 group-hover:scale-105 transition-transform duration-700"/>
+                <Img src={PHOTO_BLACK_FLAT_BACK} alt="Back print detail" className="w-full h-full object-cover absolute inset-0 group-hover:scale-105 transition-transform duration-700"/>
                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/70 to-transparent"/>
                 <div className="relative z-10 p-8 h-full flex flex-col justify-end">
                   <p className="text-[10px] uppercase tracking-[0.3em] text-zinc-400 mb-2">Craftsmanship</p>
@@ -448,7 +447,7 @@ export default function WarmHeartStore() {
       {page==="Shop"&&(
         <main className="mx-auto max-w-7xl px-5 py-10 md:px-8">
           <div className="relative overflow-hidden rounded-[2rem] bg-zinc-950 mb-10 min-h-[260px] flex items-end p-8 md:p-12">
-            <Img src={PHOTO_GROUP} alt="Shop banner" className="absolute inset-0 w-full h-full object-cover opacity-45"/>
+            <Img src={PHOTO_BLACK_MODEL_FRONT} alt="Shop banner" className="absolute inset-0 w-full h-full object-cover opacity-45"/>
             <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/40 to-transparent"/>
             <div className="relative z-10">
               <h1 className="text-4xl md:text-7xl font-black text-white tracking-tight leading-none mb-2">The Collection</h1>
@@ -507,7 +506,7 @@ export default function WarmHeartStore() {
           </div>
           <div className="mt-10 rounded-[2rem] bg-zinc-950 overflow-hidden">
             <div className="relative">
-              <Img src={PHOTO_GROUP} alt="Full campaign" className="w-full h-[400px] md:h-[500px] object-cover opacity-60"/>
+              <Img src={PHOTO_BLACK_MODEL_BACK} alt="Full campaign" className="w-full h-[400px] md:h-[500px] object-cover opacity-60"/>
               <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 to-transparent"/>
               <div className="absolute inset-0 p-10 md:p-16 flex flex-col justify-end">
                 <p className="text-[10px] uppercase tracking-[0.3em] text-[#c8a882] mb-3">Group Campaign</p>
@@ -526,7 +525,7 @@ export default function WarmHeartStore() {
       {page==="About"&&(
         <main>
           <div className="relative overflow-hidden min-h-[60vh] flex items-end bg-zinc-950">
-            <Img src={PHOTO_BACK_NECK} alt="About hero" className="absolute inset-0 w-full h-full object-cover object-top opacity-50"/>
+            <Img src={PHOTO_BLACK_MODEL_FRONT} alt="About hero" className="absolute inset-0 w-full h-full object-cover object-top opacity-50"/>
             <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/40 to-transparent"/>
             <div className="relative z-10 mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
               <h1 className="text-5xl md:text-9xl font-black text-white tracking-tight leading-none">Built for<br/><span className="text-[#c8a882]">Culture.</span><br/><span className="italic font-light" style={{fontFamily:"Georgia,serif"}}>Made to Stand Out.</span></h1>
@@ -545,7 +544,7 @@ export default function WarmHeartStore() {
             </div>
             <div className="relative">
               <div className="aspect-[4/5] rounded-[2rem] overflow-hidden">
-                <Img src={PHOTO_GROUP} alt="Brand story" className="w-full h-full object-cover"/>
+                <Img src={PHOTO_BROWN_FLAT_FRONT} alt="Brand story" className="w-full h-full object-cover"/>
               </div>
               <div className="absolute -bottom-5 -left-5 w-1/2 aspect-square border-2 border-[#c8a882] rounded-[1rem] -z-10"/>
             </div>
