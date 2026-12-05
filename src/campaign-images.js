@@ -23,6 +23,16 @@ import HANGER_480 from './assets/campaign/hanger-480.webp';
 import HANGER_960 from './assets/campaign/hanger-960.webp';
 import HANGER_1440 from './assets/campaign/hanger-1440.webp';
 export const PHOTO_HANGER = HANGER_960;
+import BROWN_FLAT_FRONT from './assets/campaign/brown_flat_front.webp';
+export const PHOTO_BROWN_FLAT_FRONT = BROWN_FLAT_FRONT;
+import BLACK_FLAT_FRONT from './assets/campaign/black_flat_front.webp';
+export const PHOTO_BLACK_FLAT_FRONT = BLACK_FLAT_FRONT;
+import BLACK_MODEL_FRONT from './assets/campaign/black_model_front.webp';
+export const PHOTO_BLACK_MODEL_FRONT = BLACK_MODEL_FRONT;
+import BLACK_FLAT_BACK from './assets/campaign/black_flat_back.webp';
+export const PHOTO_BLACK_FLAT_BACK = BLACK_FLAT_BACK;
+import BLACK_MODEL_BACK from './assets/campaign/black_model_back.webp';
+export const PHOTO_BLACK_MODEL_BACK = BLACK_MODEL_BACK;
 export const IMAGE_VARIANTS = {
   [PHOTO_HERO_FRONT]: { width: 1611, height: 2000, srcSet: [HERO_FRONT_480 + ' 480w', HERO_FRONT_960 + ' 960w', HERO_FRONT_1440 + ' 1440w'].join(', ') },
   [PHOTO_FLOCK_DETAIL]: { width: 2000, height: 2000, srcSet: [FLOCK_DETAIL_480 + ' 480w', FLOCK_DETAIL_960 + ' 960w', FLOCK_DETAIL_1440 + ' 1440w'].join(', ') },

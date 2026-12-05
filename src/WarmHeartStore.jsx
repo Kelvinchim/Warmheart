@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { ShoppingBag, Search, Heart, Menu, X, ArrowRight, Star, ShieldCheck, Truck, Ruler, Minus, Plus, Mail, MapPin, Instagram } from "lucide-react";
 
 
-import { PHOTO_HERO_FRONT, PHOTO_FLOCK_DETAIL, PHOTO_FEMALE_WALK, PHOTO_BACK_NECK, PHOTO_GROUP, PHOTO_HANGER, IMAGE_VARIANTS } from "./campaign-images";
+import { PHOTO_HERO_FRONT, PHOTO_FLOCK_DETAIL, PHOTO_FEMALE_WALK, PHOTO_BACK_NECK, PHOTO_GROUP, PHOTO_HANGER, IMAGE_VARIANTS,
+  PHOTO_BROWN_FLAT_FRONT, PHOTO_BLACK_FLAT_FRONT, PHOTO_BLACK_MODEL_FRONT, PHOTO_BLACK_FLAT_BACK, PHOTO_BLACK_MODEL_BACK } from "./campaign-images";
 
 const BRAND = {
   name: "WARM HEART",
@@ -21,8 +22,8 @@ const PRODUCTS = [
   {
     id: 1, name: "Core Tee — Chocolate Brown", price: 40000, category: "T-Shirts",
     color: "Chocolate Brown", fit: "Oversized", material: "260gsm heavyweight cotton",
-    image: PHOTO_HERO_FRONT, altImage: PHOTO_FLOCK_DETAIL,
-    gallery: [PHOTO_HERO_FRONT, PHOTO_FLOCK_DETAIL, PHOTO_GROUP],
+    image: PHOTO_BROWN_FLAT_FRONT, altImage: PHOTO_HERO_FRONT,
+    gallery: [PHOTO_BROWN_FLAT_FRONT, PHOTO_HERO_FRONT, PHOTO_FLOCK_DETAIL],
     description: "A premium oversized staple built for clean styling, daily wear, and a stronger silhouette.",
     story: "The Core Tee is the foundation of the Warm Heart uniform. Minimal, heavyweight, and built around elevated flock print texture.",
     sizes: ["S","M","L","XL","2XL"],
@@ -32,8 +33,8 @@ const PRODUCTS = [
   {
     id: 3, name: "Core Tee — Washed Black", price: 40000, category: "T-Shirts",
     color: "Washed Black", fit: "Oversized", material: "260gsm heavyweight cotton",
-    image: PHOTO_HANGER, altImage: PHOTO_BACK_NECK,
-    gallery: [PHOTO_HANGER, PHOTO_BACK_NECK, PHOTO_FLOCK_DETAIL],
+    image: PHOTO_BLACK_FLAT_FRONT, altImage: PHOTO_BLACK_MODEL_FRONT,
+    gallery: [PHOTO_BLACK_FLAT_FRONT, PHOTO_BLACK_MODEL_FRONT, PHOTO_BLACK_FLAT_BACK, PHOTO_BLACK_MODEL_BACK],
     description: "A sharp black essential with a clean chest logo and premium back-neck statement print.",
     story: "The black version delivers the most stripped-back expression of the brand: versatile, premium, and easy to wear every day.",
     sizes: ["S","M","L","XL","2XL"],
