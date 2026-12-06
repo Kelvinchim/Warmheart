@@ -32,8 +32,8 @@ const PRODUCTS = [
   {
     id: 1, name: "Core Tee — Chocolate Brown", price: 65000, category: "T-Shirts",
     color: "Chocolate Brown", fit: "Oversized", material: "260gsm heavyweight cotton",
-    image: PHOTO_BROWN_FLAT_FRONT, altImage: PHOTO_BLACK_MODEL_FRONT_FULL,
-    gallery: [PHOTO_BROWN_FLAT_FRONT, PHOTO_BLACK_MODEL_FRONT_FULL, PHOTO_BLACK_FLAT_BACK],
+    image: PHOTO_BROWN_FLAT_FRONT, altImage: PHOTO_BROWN_FLAT_FRONT,
+    gallery: [PHOTO_BROWN_FLAT_FRONT],
     description: "A premium oversized staple built for clean styling, daily wear, and a stronger silhouette.",
     story: "The Core Tee is the foundation of the Warm Heart uniform. Minimal, heavyweight, and built around elevated flock print texture.",
     sizes: ["S","M","L","XL","2XL"],
