@@ -33,6 +33,18 @@ import BLACK_FLAT_BACK from './assets/campaign/black_flat_back.webp';
 export const PHOTO_BLACK_FLAT_BACK = BLACK_FLAT_BACK;
 import BLACK_MODEL_BACK from './assets/campaign/black_model_back.webp';
 export const PHOTO_BLACK_MODEL_BACK = BLACK_MODEL_BACK;
+import BLACK_MODEL_FRONT_FULL from './assets/campaign/black_model_front_full.jpg';
+export const PHOTO_BLACK_MODEL_FRONT_FULL = BLACK_MODEL_FRONT_FULL;
+import BLACK_MODEL_SIDE from './assets/campaign/black_model_side.jpg';
+export const PHOTO_BLACK_MODEL_SIDE = BLACK_MODEL_SIDE;
+import BLACK_LOGO_CLOSE from './assets/campaign/black_logo_close.jpg';
+export const PHOTO_BLACK_LOGO_CLOSE = BLACK_LOGO_CLOSE;
+import BLACK_MODEL_PORTRAIT from './assets/campaign/black_model_portrait.jpg';
+export const PHOTO_BLACK_MODEL_PORTRAIT = BLACK_MODEL_PORTRAIT;
+import BLACK_MODEL_POSE from './assets/campaign/black_model_pose.jpg';
+export const PHOTO_BLACK_MODEL_POSE = BLACK_MODEL_POSE;
+import BLACK_FLOCK_DETAIL from './assets/campaign/black_flock_detail.jpg';
+export const PHOTO_BLACK_FLOCK_DETAIL = BLACK_FLOCK_DETAIL;
 export const IMAGE_VARIANTS = {
   [PHOTO_HERO_FRONT]: { width: 1611, height: 2000, srcSet: [HERO_FRONT_480 + ' 480w', HERO_FRONT_960 + ' 960w', HERO_FRONT_1440 + ' 1440w'].join(', ') },
   [PHOTO_FLOCK_DETAIL]: { width: 2000, height: 2000, srcSet: [FLOCK_DETAIL_480 + ' 480w', FLOCK_DETAIL_960 + ' 960w', FLOCK_DETAIL_1440 + ' 1440w'].join(', ') },

@@ -3,7 +3,8 @@ import { ShoppingBag, Search, Heart, Menu, X, ArrowRight, Star, ShieldCheck, Tru
 
 
 import { IMAGE_VARIANTS,
-  PHOTO_BROWN_FLAT_FRONT, PHOTO_BLACK_FLAT_FRONT, PHOTO_BLACK_MODEL_FRONT, PHOTO_BLACK_FLAT_BACK, PHOTO_BLACK_MODEL_BACK } from "./campaign-images";
+  PHOTO_BROWN_FLAT_FRONT, PHOTO_BLACK_FLAT_FRONT, PHOTO_BLACK_MODEL_FRONT, PHOTO_BLACK_FLAT_BACK, PHOTO_BLACK_MODEL_BACK,
+  PHOTO_BLACK_MODEL_FRONT_FULL, PHOTO_BLACK_MODEL_SIDE, PHOTO_BLACK_LOGO_CLOSE, PHOTO_BLACK_MODEL_PORTRAIT, PHOTO_BLACK_MODEL_POSE, PHOTO_BLACK_FLOCK_DETAIL } from "./campaign-images";
 
 const BRAND = {
   name: "WARM HEART",
@@ -31,8 +32,8 @@ const PRODUCTS = [
   {
     id: 1, name: "Core Tee — Chocolate Brown", price: 65000, category: "T-Shirts",
     color: "Chocolate Brown", fit: "Oversized", material: "260gsm heavyweight cotton",
-    image: PHOTO_BROWN_FLAT_FRONT, altImage: PHOTO_BLACK_MODEL_FRONT,
-    gallery: [PHOTO_BROWN_FLAT_FRONT, PHOTO_BLACK_MODEL_FRONT, PHOTO_BLACK_FLAT_BACK],
+    image: PHOTO_BROWN_FLAT_FRONT, altImage: PHOTO_BLACK_MODEL_FRONT_FULL,
+    gallery: [PHOTO_BROWN_FLAT_FRONT, PHOTO_BLACK_MODEL_FRONT_FULL, PHOTO_BLACK_FLAT_BACK],
     description: "A premium oversized staple built for clean styling, daily wear, and a stronger silhouette.",
     story: "The Core Tee is the foundation of the Warm Heart uniform. Minimal, heavyweight, and built around elevated flock print texture.",
     sizes: ["S","M","L","XL","2XL"],
@@ -42,8 +43,8 @@ const PRODUCTS = [
   {
     id: 3, name: "Core Tee — Washed Black", price: 65000, category: "T-Shirts",
     color: "Washed Black", fit: "Oversized", material: "260gsm heavyweight cotton",
-    image: PHOTO_BLACK_FLAT_FRONT, altImage: PHOTO_BLACK_MODEL_FRONT,
-    gallery: [PHOTO_BLACK_FLAT_FRONT, PHOTO_BLACK_MODEL_FRONT, PHOTO_BLACK_FLAT_BACK, PHOTO_BLACK_MODEL_BACK],
+    image: PHOTO_BLACK_FLAT_FRONT, altImage: PHOTO_BLACK_MODEL_FRONT_FULL,
+    gallery: [PHOTO_BLACK_FLAT_FRONT, PHOTO_BLACK_MODEL_FRONT_FULL, PHOTO_BLACK_MODEL_POSE, PHOTO_BLACK_MODEL_SIDE, PHOTO_BLACK_LOGO_CLOSE, PHOTO_BLACK_FLAT_BACK, PHOTO_BLACK_MODEL_BACK],
     description: "A sharp black essential with a clean chest logo and premium back-neck statement print.",
     story: "The black version delivers the most stripped-back expression of the brand: versatile, premium, and easy to wear every day.",
     sizes: ["S","M","L","XL","2XL"],
@@ -52,14 +53,18 @@ const PRODUCTS = [
   },
 ];
 
-const LOOKBOOK = [PHOTO_BLACK_MODEL_FRONT, PHOTO_BROWN_FLAT_FRONT, PHOTO_BLACK_FLAT_FRONT, PHOTO_BLACK_FLAT_BACK, PHOTO_BLACK_MODEL_BACK];
+const LOOKBOOK = [PHOTO_BLACK_MODEL_PORTRAIT, PHOTO_BLACK_MODEL_FRONT_FULL, PHOTO_BLACK_MODEL_SIDE, PHOTO_BLACK_MODEL_POSE, PHOTO_BLACK_LOGO_CLOSE, PHOTO_BROWN_FLAT_FRONT, PHOTO_BLACK_FLOCK_DETAIL, PHOTO_BLACK_MODEL_BACK, PHOTO_BLACK_FLAT_BACK];
 
 const LOOKBOOK_META = [
   { tag: "Editorial", title: "Washed Black" },
+  { tag: "Editorial", title: "Core Tee — Front" },
+  { tag: "Editorial", title: "Side Profile" },
+  { tag: "Street", title: "Easy Fit" },
+  { tag: "Detail", title: "Flock Logo" },
   { tag: "Colour", title: "Chocolate Brown" },
-  { tag: "Product", title: "The Black Tee" },
-  { tag: "Detail", title: "Back Print" },
+  { tag: "Detail", title: "Raised Print" },
   { tag: "Editorial", title: "The Back View" },
+  { tag: "Detail", title: "Back Print" },
 ];
 
 const FAQ_ITEMS = [
@@ -260,7 +265,7 @@ export default function WarmHeartStore() {
   },[]);
 
   useEffect(()=>{
-    const t = setInterval(()=>setHeroImg(h=>(h+1)%[PHOTO_BLACK_MODEL_FRONT,PHOTO_BROWN_FLAT_FRONT,PHOTO_BLACK_FLAT_FRONT].length),5000);
+    const t = setInterval(()=>setHeroImg(h=>(h+1)%[1,2,3].length),5000);
     return ()=>clearInterval(t);
   },[]);
 
@@ -331,7 +336,7 @@ export default function WarmHeartStore() {
     window.open(`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(msg)}`,"_blank","noopener,noreferrer");
   };
 
-  const heroImgs = [PHOTO_BLACK_MODEL_FRONT, PHOTO_BROWN_FLAT_FRONT, PHOTO_BLACK_FLAT_FRONT];
+  const heroImgs = [PHOTO_BLACK_MODEL_FRONT_FULL, PHOTO_BROWN_FLAT_FRONT, PHOTO_BLACK_MODEL_PORTRAIT];
 
   return (
     <div className="min-h-screen bg-[#f7f5f1] text-zinc-950 font-sans">
@@ -364,7 +369,7 @@ export default function WarmHeartStore() {
                 </div>
               </div>
               <div className="rounded-[2rem] overflow-hidden bg-zinc-100 min-h-[300px] lg:min-h-[auto]">
-                <Img src={PHOTO_BLACK_MODEL_FRONT} priority sizes="(min-width: 1024px) 40vw, 100vw" alt="Campaign" className="w-full h-full object-cover object-center"/>
+                <Img src={PHOTO_BLACK_MODEL_PORTRAIT} priority sizes="(min-width: 1024px) 40vw, 100vw" alt="Campaign" className="w-full h-full object-cover object-center"/>
               </div>
             </div>
           </section>
@@ -457,7 +462,7 @@ export default function WarmHeartStore() {
       {page==="Shop"&&(
         <main className="mx-auto max-w-7xl px-5 py-10 md:px-8">
           <div className="relative overflow-hidden rounded-[2rem] bg-zinc-950 mb-10 min-h-[260px] flex items-end p-8 md:p-12">
-            <Img src={PHOTO_BLACK_MODEL_FRONT} alt="Shop banner" className="absolute inset-0 w-full h-full object-cover opacity-45"/>
+            <Img src={PHOTO_BLACK_MODEL_POSE} alt="Shop banner" className="absolute inset-0 w-full h-full object-cover opacity-45"/>
             <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/40 to-transparent"/>
             <div className="relative z-10">
               <h1 className="text-4xl md:text-7xl font-black text-white tracking-tight leading-none mb-2">The Collection</h1>
@@ -535,7 +540,7 @@ export default function WarmHeartStore() {
       {page==="About"&&(
         <main>
           <div className="relative overflow-hidden min-h-[60vh] flex items-end bg-zinc-950">
-            <Img src={PHOTO_BLACK_MODEL_FRONT} alt="About hero" className="absolute inset-0 w-full h-full object-cover object-top opacity-50"/>
+            <Img src={PHOTO_BLACK_MODEL_FRONT_FULL} alt="About hero" className="absolute inset-0 w-full h-full object-cover object-top opacity-50"/>
             <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/40 to-transparent"/>
             <div className="relative z-10 mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
               <h1 className="text-5xl md:text-9xl font-black text-white tracking-tight leading-none">Built for<br/><span className="text-[#c8a882]">Culture.</span><br/><span className="italic font-light" style={{fontFamily:"Georgia,serif"}}>Made to Stand Out.</span></h1>
