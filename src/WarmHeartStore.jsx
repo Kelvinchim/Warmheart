@@ -391,7 +391,7 @@ export default function WarmHeartStore() {
               </div>
               <button onClick={()=>goTo("Shop")} className="text-[11px] font-bold uppercase tracking-[0.18em] border-b border-zinc-900 pb-0.5 hover:text-zinc-500 transition hidden md:block">View All →</button>
             </div>
-            <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div className="grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto w-full">
               {PRODUCTS.map(p=><ProductCard key={p.id} product={p} onOpen={openProduct} onAdd={addToCart}/>)}
             </div>
           </section>
@@ -472,7 +472,7 @@ export default function WarmHeartStore() {
             </div>
             <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search…" className="ml-auto h-11 rounded-full border border-zinc-200 bg-white px-5 text-[13px] outline-none focus:border-zinc-400 transition w-full md:w-64"/>
           </div>
-          <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div className="grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto w-full">
             {filtered.map(p=><ProductCard key={p.id} product={p} onOpen={openProduct} onAdd={addToCart}/>)}
           </div>
         </main>
@@ -486,7 +486,7 @@ export default function WarmHeartStore() {
           <div className="mt-16">
             <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-zinc-400 mb-2">You May Also Like</p>
             <h2 className="text-2xl font-bold mb-6">Complete the Look</h2>
-            <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div className="grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto w-full">
               {PRODUCTS.filter(p=>p.id!==selectedProduct.id).map(p=><ProductCard key={p.id} product={p} onOpen={openProduct} onAdd={addToCart}/>)}
             </div>
           </div>
