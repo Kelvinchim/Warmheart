@@ -4,7 +4,8 @@ import { ShoppingBag, Search, Heart, Menu, X, ArrowRight, Star, ShieldCheck, Tru
 
 import { IMAGE_VARIANTS,
   PHOTO_BROWN_FLAT_FRONT, PHOTO_BLACK_FLAT_FRONT, PHOTO_BLACK_MODEL_FRONT, PHOTO_BLACK_FLAT_BACK, PHOTO_BLACK_MODEL_BACK,
-  PHOTO_BLACK_MODEL_FRONT_FULL, PHOTO_BLACK_MODEL_SIDE, PHOTO_BLACK_LOGO_CLOSE, PHOTO_BLACK_MODEL_PORTRAIT, PHOTO_BLACK_MODEL_POSE, PHOTO_BLACK_FLOCK_DETAIL } from "./campaign-images";
+  PHOTO_BLACK_MODEL_FRONT_FULL, PHOTO_BLACK_MODEL_SIDE, PHOTO_BLACK_LOGO_CLOSE, PHOTO_BLACK_MODEL_PORTRAIT, PHOTO_BLACK_MODEL_POSE, PHOTO_BLACK_FLOCK_DETAIL,
+  PHOTO_BROWN_MODEL_LOOK, PHOTO_BROWN_MODEL_PORTRAIT, PHOTO_BROWN_MODEL_LEAN, PHOTO_BROWN_MODEL_STAIRS } from "./campaign-images";
 
 const BRAND = {
   name: "WARM HEART",
@@ -32,8 +33,8 @@ const PRODUCTS = [
   {
     id: 1, name: "Core Tee — Chocolate Brown", price: 65000, category: "T-Shirts",
     color: "Chocolate Brown", fit: "Oversized", material: "260gsm heavyweight cotton",
-    image: PHOTO_BROWN_FLAT_FRONT, altImage: PHOTO_BROWN_FLAT_FRONT,
-    gallery: [PHOTO_BROWN_FLAT_FRONT],
+    image: PHOTO_BROWN_FLAT_FRONT, altImage: PHOTO_BROWN_MODEL_STAIRS,
+    gallery: [PHOTO_BROWN_FLAT_FRONT, PHOTO_BROWN_MODEL_STAIRS, PHOTO_BROWN_MODEL_PORTRAIT, PHOTO_BROWN_MODEL_LEAN, PHOTO_BROWN_MODEL_LOOK],
     description: "A premium oversized staple built for clean styling, daily wear, and a stronger silhouette.",
     story: "The Core Tee is the foundation of the Warm Heart uniform. Minimal, heavyweight, and built around elevated flock print texture.",
     sizes: ["S","M","L","XL","2XL"],
@@ -53,7 +54,7 @@ const PRODUCTS = [
   },
 ];
 
-const LOOKBOOK = [PHOTO_BLACK_MODEL_PORTRAIT, PHOTO_BLACK_MODEL_FRONT_FULL, PHOTO_BLACK_MODEL_SIDE, PHOTO_BLACK_MODEL_POSE, PHOTO_BLACK_LOGO_CLOSE, PHOTO_BROWN_FLAT_FRONT, PHOTO_BLACK_FLOCK_DETAIL, PHOTO_BLACK_MODEL_BACK, PHOTO_BLACK_FLAT_BACK];
+const LOOKBOOK = [PHOTO_BLACK_MODEL_PORTRAIT, PHOTO_BLACK_MODEL_FRONT_FULL, PHOTO_BLACK_MODEL_SIDE, PHOTO_BLACK_MODEL_POSE, PHOTO_BLACK_LOGO_CLOSE, PHOTO_BROWN_FLAT_FRONT, PHOTO_BLACK_FLOCK_DETAIL, PHOTO_BLACK_MODEL_BACK, PHOTO_BLACK_FLAT_BACK, PHOTO_BROWN_MODEL_PORTRAIT, PHOTO_BROWN_MODEL_STAIRS, PHOTO_BROWN_MODEL_LEAN, PHOTO_BROWN_MODEL_LOOK];
 
 const LOOKBOOK_META = [
   { tag: "Editorial", title: "Washed Black" },
@@ -65,6 +66,10 @@ const LOOKBOOK_META = [
   { tag: "Detail", title: "Raised Print" },
   { tag: "Editorial", title: "The Back View" },
   { tag: "Detail", title: "Back Print" },
+  { tag: "Editorial", title: "Chocolate Brown" },
+  { tag: "Street", title: "Rainy Day Steps" },
+  { tag: "Street", title: "Lean" },
+  { tag: "Editorial", title: "Core Tee — Brown" },
 ];
 
 const FAQ_ITEMS = [

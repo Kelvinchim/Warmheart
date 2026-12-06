@@ -45,6 +45,14 @@ import BLACK_MODEL_POSE from './assets/campaign/black_model_pose.jpg';
 export const PHOTO_BLACK_MODEL_POSE = BLACK_MODEL_POSE;
 import BLACK_FLOCK_DETAIL from './assets/campaign/black_flock_detail.jpg';
 export const PHOTO_BLACK_FLOCK_DETAIL = BLACK_FLOCK_DETAIL;
+import BROWN_MODEL_LOOK from './assets/campaign/brown_model_look.jpg';
+export const PHOTO_BROWN_MODEL_LOOK = BROWN_MODEL_LOOK;
+import BROWN_MODEL_PORTRAIT from './assets/campaign/brown_model_portrait.jpg';
+export const PHOTO_BROWN_MODEL_PORTRAIT = BROWN_MODEL_PORTRAIT;
+import BROWN_MODEL_LEAN from './assets/campaign/brown_model_lean.jpg';
+export const PHOTO_BROWN_MODEL_LEAN = BROWN_MODEL_LEAN;
+import BROWN_MODEL_STAIRS from './assets/campaign/brown_model_stairs.jpg';
+export const PHOTO_BROWN_MODEL_STAIRS = BROWN_MODEL_STAIRS;
 export const IMAGE_VARIANTS = {
   [PHOTO_HERO_FRONT]: { width: 1611, height: 2000, srcSet: [HERO_FRONT_480 + ' 480w', HERO_FRONT_960 + ' 960w', HERO_FRONT_1440 + ' 1440w'].join(', ') },
   [PHOTO_FLOCK_DETAIL]: { width: 2000, height: 2000, srcSet: [FLOCK_DETAIL_480 + ' 480w', FLOCK_DETAIL_960 + ' 960w', FLOCK_DETAIL_1440 + ' 1440w'].join(', ') },
