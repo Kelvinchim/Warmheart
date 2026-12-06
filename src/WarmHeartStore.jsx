@@ -20,7 +20,7 @@ const currency = (v) => `MWK ${Number(v || 0).toLocaleString()}`;
 
 const PRODUCTS = [
   {
-    id: 1, name: "Core Tee — Chocolate Brown", price: 40000, category: "T-Shirts",
+    id: 1, name: "Core Tee — Chocolate Brown", price: 65000, category: "T-Shirts",
     color: "Chocolate Brown", fit: "Oversized", material: "260gsm heavyweight cotton",
     image: PHOTO_BROWN_FLAT_FRONT, altImage: PHOTO_BLACK_MODEL_FRONT,
     gallery: [PHOTO_BROWN_FLAT_FRONT, PHOTO_BLACK_MODEL_FRONT, PHOTO_BLACK_FLAT_BACK],
@@ -31,7 +31,7 @@ const PRODUCTS = [
     sku: "WH-CT-BRN",
   },
   {
-    id: 3, name: "Core Tee — Washed Black", price: 40000, category: "T-Shirts",
+    id: 3, name: "Core Tee — Washed Black", price: 65000, category: "T-Shirts",
     color: "Washed Black", fit: "Oversized", material: "260gsm heavyweight cotton",
     image: PHOTO_BLACK_FLAT_FRONT, altImage: PHOTO_BLACK_MODEL_FRONT,
     gallery: [PHOTO_BLACK_FLAT_FRONT, PHOTO_BLACK_MODEL_FRONT, PHOTO_BLACK_FLAT_BACK, PHOTO_BLACK_MODEL_BACK],
