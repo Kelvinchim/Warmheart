@@ -18,6 +18,15 @@ const BRAND = {
 const STORAGE_KEY = "warm-heart-store-v1";
 const currency = (v) => `MWK ${Number(v || 0).toLocaleString()}`;
 
+const BUNDLE_QTY = 2;
+const BUNDLE_PRICE = 120000;
+function bundleTotal(items) {
+  const qty = items.reduce((s, i) => s + i.quantity, 0);
+  const regular = items.reduce((s, i) => s + i.price * i.quantity, 0);
+  if (qty === BUNDLE_QTY) return { total: BUNDLE_PRICE, discount: regular - BUNDLE_PRICE, hasBundle: true };
+  return { total: regular, discount: 0, hasBundle: false };
+}
+
 const PRODUCTS = [
   {
     id: 1, name: "Core Tee — Chocolate Brown", price: 65000, category: "T-Shirts",
@@ -64,8 +73,9 @@ const FAQ_ITEMS = [
 
 function buildWhatsAppMsg(items, form) {
   const lines = items.map((it, i) => `${i+1}. ${it.name} | Size: ${it.size} | Qty: ${it.quantity} | ${currency(it.price * it.quantity)}`);
-  const total = items.reduce((s, it) => s + it.price * it.quantity, 0);
-  return ["Hello Warm Heart, I would like to place an order.","", ...lines,"",`Total: ${currency(total)}`,`Name: ${form.name||"—"}`,`Phone: ${form.phone||"—"}`,`Location: ${form.location||"—"}`,`Notes: ${form.notes||"None"}`].join("\n");
+  const { total, hasBundle } = bundleTotal(items);
+  const bundleLine = hasBundle ? [`Bundle deal (2 for 1): -${currency(items.reduce((s,i)=>s+i.price*i.quantity,0)-total)}`] : [];
+  return ["Hello Warm Heart, I would like to place an order.","", ...lines,...bundleLine,"",`Total: ${currency(total)}`,`Name: ${form.name||"—"}`,`Phone: ${form.phone||"—"}`,`Location: ${form.location||"—"}`,`Notes: ${form.notes||"None"}`].join("\n");
 }
 
 function readCart() {
@@ -255,7 +265,7 @@ export default function WarmHeartStore() {
   },[]);
 
   const cartCount = cart.reduce((s,i)=>s+i.quantity,0);
-  const cartTotal = cart.reduce((s,i)=>s+i.price*i.quantity,0);
+  const { total: cartTotal, discount: cartDiscount, hasBundle } = bundleTotal(cart);
 
   const filtered = useMemo(()=>PRODUCTS.filter(p=>{
     const hay = `${p.name} ${p.category} ${p.color}`.toLowerCase();
@@ -656,7 +666,9 @@ export default function WarmHeartStore() {
               <div className="sticky top-24 bg-white rounded-[2rem] border border-zinc-100 p-7 md:p-9">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-zinc-400 mb-5">Checkout</p>
                 <div className="space-y-2.5 text-[13px] text-zinc-600 mb-6 pb-6 border-b border-zinc-100">
-                  <div className="flex justify-between"><span>Items ({cartCount})</span><span className="font-semibold text-zinc-950">{currency(cartTotal)}</span></div>
+                  <div className="flex justify-between"><span>Items ({cartCount})</span><span className="font-semibold text-zinc-950">{currency(cart.reduce((s,i)=>s+i.price*i.quantity,0))}</span></div>
+                  {hasBundle && <div className="flex justify-between text-green-600 font-semibold"><span>Bundle deal (any 2)</span><span>-{currency(cartDiscount)}</span></div>}
+                  {!hasBundle && cartCount === 1 && <div className="flex justify-between text-zinc-400 text-[11px]"><span>Add 1 more — pay MWK 120,000 for 2</span><span>Save {currency(10000)}</span></div>}
                   <div className="flex justify-between"><span>Delivery</span><span>Confirmed on WhatsApp</span></div>
                   <div className="flex justify-between text-[16px] font-bold text-zinc-950 pt-2 border-t border-zinc-100 mt-2"><span>Total</span><span>{currency(cartTotal)}</span></div>
                 </div>

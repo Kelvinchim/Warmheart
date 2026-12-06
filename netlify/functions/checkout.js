@@ -40,7 +40,9 @@ export const handler = async (event) => {
 
   // ── Build payment payload ────────────────────────────────────────────────
   const BASE_URL    = process.env.URL || "https://warmheart.studio";
-  const total       = items.reduce((s, i) => s + i.price * i.quantity, 0);
+  const qty         = items.reduce((s, i) => s + i.quantity, 0);
+  const regular     = items.reduce((s, i) => s + i.price * i.quantity, 0);
+  const total       = qty === 2 ? 120000 : regular;
   const description = items.map(i => `${i.name} x${i.quantity} (${i.size})`).join(", ");
   const prefix      = isTest ? "TEST" : "WH";
   const tx_ref      = `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
