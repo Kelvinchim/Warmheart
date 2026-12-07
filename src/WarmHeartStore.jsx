@@ -31,8 +31,8 @@ function bundleTotal(items) {
 
 const PRODUCTS = [
   {
-    id: 1, name: "Core Tee — Chocolate Brown", price: 65000, category: "T-Shirts",
-    color: "Chocolate Brown", fit: "Oversized", material: "260gsm heavyweight cotton",
+    id: 1, name: "Core Tee — Olive Chocolate", price: 65000, category: "T-Shirts",
+    color: "Olive Chocolate", fit: "Oversized", material: "260gsm heavyweight cotton",
     image: PHOTO_BROWN_FLAT_FRONT, altImage: PHOTO_BROWN_MODEL_STAIRS,
     gallery: [PHOTO_BROWN_FLAT_FRONT, PHOTO_BROWN_MODEL_STAIRS, PHOTO_BROWN_MODEL_PORTRAIT, PHOTO_BROWN_MODEL_LEAN, PHOTO_BROWN_MODEL_LOOK],
     description: "A premium oversized staple built for clean styling, daily wear, and a stronger silhouette.",
@@ -62,11 +62,11 @@ const LOOKBOOK_META = [
   { tag: "Editorial", title: "Side Profile" },
   { tag: "Street", title: "Easy Fit" },
   { tag: "Detail", title: "Flock Logo" },
-  { tag: "Colour", title: "Chocolate Brown" },
+  { tag: "Colour", title: "Olive Chocolate" },
   { tag: "Detail", title: "Raised Print" },
   { tag: "Editorial", title: "The Back View" },
   { tag: "Detail", title: "Back Print" },
-  { tag: "Editorial", title: "Chocolate Brown" },
+  { tag: "Editorial", title: "Olive Chocolate" },
   { tag: "Street", title: "Rainy Day Steps" },
   { tag: "Street", title: "Lean" },
   { tag: "Editorial", title: "Core Tee — Brown" },
@@ -410,7 +410,7 @@ export default function WarmHeartStore() {
           <section className="mx-auto max-w-7xl px-5 py-6 md:px-8">
             <div className="grid lg:grid-cols-2 gap-4">
               <div className="relative overflow-hidden rounded-[2rem] min-h-[400px]">
-                <Img src={PHOTO_BROWN_FLAT_FRONT} alt="Chocolate Brown" className="w-full h-full object-cover absolute inset-0"/>
+                <Img src={PHOTO_BROWN_FLAT_FRONT} alt="Olive Chocolate" className="w-full h-full object-cover absolute inset-0"/>
                 <div className="absolute inset-0 bg-gradient-to-r from-zinc-950/80 to-zinc-950/20"/>
                 <div className="relative z-10 p-8 md:p-12 h-full flex flex-col justify-end">
                   <blockquote className="text-xl md:text-2xl font-light text-white leading-relaxed italic" style={{fontFamily:"Georgia,serif"}}>
