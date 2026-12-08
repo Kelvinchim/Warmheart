@@ -257,9 +257,23 @@ export default function WarmHeartStore() {
   const [cart, setCart] = useState(readCart);
   const [form, setForm] = useState({name:"",phone:"",email:"",location:"",notes:""});
   const [heroImg, setHeroImg] = useState(0);
+  const [lightbox, setLightbox] = useState(null);
   const [checkoutStatus, setCheckoutStatus] = useState("idle");
   const [checkoutError, setCheckoutError] = useState("");
 
+  useEffect(()=>{
+    if(lightbox===null) return;
+    const n = LOOKBOOK.length;
+    const onKey = e=>{
+      if(e.key==="Escape") setLightbox(null);
+      else if(e.key==="ArrowRight") setLightbox(i=>(i+1)%n);
+      else if(e.key==="ArrowLeft") setLightbox(i=>(i-1+n)%n);
+    };
+    window.addEventListener("keydown",onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return ()=>{window.removeEventListener("keydown",onKey);document.body.style.overflow=prev;};
+  },[lightbox]);
   useEffect(()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(cart));}catch{}},[cart]);
 
   useEffect(()=>{
@@ -488,6 +502,22 @@ export default function WarmHeartStore() {
         </main>
       )}
 
+
+      {lightbox!==null&&(
+        <div className="fixed inset-0 z-[100] bg-zinc-950/95 flex items-center justify-center" onClick={()=>setLightbox(null)}>
+          <button onClick={()=>setLightbox(null)} aria-label="Close" className="absolute top-5 right-5 h-11 w-11 rounded-full bg-white/10 text-white text-2xl hover:bg-white/20 transition">×</button>
+          <button onClick={e=>{e.stopPropagation();setLightbox(i=>(i-1+LOOKBOOK.length)%LOOKBOOK.length);}} aria-label="Previous" className="absolute left-3 md:left-8 top-1/2 -translate-y-1/2 h-12 w-12 rounded-full bg-white/10 text-white text-2xl hover:bg-white/20 transition">‹</button>
+          <button onClick={e=>{e.stopPropagation();setLightbox(i=>(i+1)%LOOKBOOK.length);}} aria-label="Next" className="absolute right-3 md:right-8 top-1/2 -translate-y-1/2 h-12 w-12 rounded-full bg-white/10 text-white text-2xl hover:bg-white/20 transition">›</button>
+          <figure className="max-h-[90vh] max-w-[90vw] flex flex-col items-center" onClick={e=>e.stopPropagation()}>
+            <img src={LOOKBOOK[lightbox]} alt={LOOKBOOK_META[lightbox].title} className="max-h-[80vh] max-w-full object-contain rounded-xl"/>
+            <figcaption className="mt-4 text-center">
+              <p className="text-[9px] uppercase tracking-[0.3em] text-[#c8a882] mb-1">{LOOKBOOK_META[lightbox].tag}</p>
+              <p className="text-[14px] font-bold text-white uppercase tracking-wide">{LOOKBOOK_META[lightbox].title} <span className="font-normal text-zinc-500 ml-2">{lightbox+1} / {LOOKBOOK.length}</span></p>
+            </figcaption>
+          </figure>
+        </div>
+      )}
+
       {/* PRODUCT */}
       {page==="Product"&&(
         <main className="mx-auto max-w-7xl px-5 py-10 md:px-8">
@@ -513,7 +543,7 @@ export default function WarmHeartStore() {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
             {LOOKBOOK.map((src,i)=>(
-              <div key={i} className={`relative overflow-hidden rounded-[1.5rem] bg-zinc-100 group cursor-pointer ${i===0?"md:col-span-2":""}`}>
+              <div key={i} onClick={()=>setLightbox(i)} role="button" tabIndex={0} onKeyDown={e=>{if(e.key==="Enter")setLightbox(i);}} className={`relative overflow-hidden rounded-[1.5rem] bg-zinc-100 group cursor-zoom-in ${i===0?"md:col-span-2":""}`}>
                 <Img src={src} alt={LOOKBOOK_META[i].title} className={`w-full object-cover transition-transform duration-700 group-hover:scale-105 ${i===0?"h-[420px] md:h-[540px]":"h-[300px] md:h-[380px]"}`}/>
                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-6">
                   <div>
